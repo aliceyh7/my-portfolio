@@ -6,7 +6,7 @@ import { Analytics } from '@vercel/analytics/react';
 import profilePic from './assets/Profile_Pic.jpg';
 import metaLogo from './assets/logos/meta.png';
 import adobeLogo from './assets/logos/adobe.png';
-import netflixLogo from './assets/logos/netflix.svg';
+import netflixLogo from './assets/logos/netflix-n.svg';
 
 // Research Paper PDFs
 import vlmPaperPdf from "./assets/papers/IEEE.pdf";
@@ -120,7 +120,6 @@ const portfolioData = {
       title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
       venuePrefix: "To appear at",
       venue: "AAAI 2027 (Main Conference) · Montréal, Canada",
-      venueShort: "AAAI 2027",
       status: "Published",
       links: {},
       description: "Decides when an open-world text classifier should keep, extend, or split its label set, by treating the current taxonomy and candidate edits as competing Bayesian models scored only on inputs that arrive after each proposal. Improves the strongest open-set baseline by 4.0 Macro-F1 on the 12-dataset BOLT suite and reaches 80.5 Edit-F1 at a 4.0% false-edit rate on controlled streams.",
@@ -134,7 +133,6 @@ const portfolioData = {
       title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs",
       venuePrefix: "To appear at",
       venue: "NeurIPS 2026 SLM-Agents Workshop · Paris, France",
-      venueShort: "NeurIPS 2026 SLM-Agents Workshop",
       status: "Published",
       links: { poster: slmPoster },
       description: "Compares 8-bit and 4-bit Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct on twenty deterministic tool-use tasks under five prompts, and shows that the quantization–robustness conclusion flips with the prompt and the evaluation target. Argues for matched-task comparisons, full-pipeline success rates, and uncertainty across tasks when evaluating quantized agents.",
@@ -599,7 +597,7 @@ const PageTitle = ({ children }) => (
 
 const HomePage = () => {
   const { contact, home } = portfolioData;
-  const featured = portfolioData.research.filter((r) => r.diagrams?.length > 0).slice(0, HOME_RESEARCH);
+  const featured = portfolioData.research.slice(0, HOME_RESEARCH);
   return (
     <Page>
       <section className="flex flex-col md:flex-row md:items-center gap-8 md:gap-14 pt-2 md:pt-6">
@@ -643,22 +641,38 @@ const HomePage = () => {
           <h2 className="font-serif text-2xl md:text-3xl text-ink">Recent research</h2>
           <Link to="/research" className={`${linkClass} text-sm`}>All research</Link>
         </div>
-        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
-          {featured.map((item) => (
-            <Link key={item.title} to={`/research#${slug(item.title)}`} className="group block">
-              <div className="aspect-[16/9] rounded-md border border-sand bg-white overflow-hidden group-hover:border-forest transition-colors">
-                <img
-                  src={item.diagrams[0].src}
-                  alt={item.diagrams[0].alt || item.title}
-                  className="w-full h-full object-contain p-4"
-                  loading="lazy"
-                />
-              </div>
-              <p className="mt-4 text-sm font-medium text-forest">{item.venueShort || item.venue}</p>
-              <h3 className="mt-1 font-serif text-xl leading-snug text-ink group-hover:text-forest transition-colors">{item.title}</h3>
-            </Link>
-          ))}
-        </div>
+        <ol className="divide-y divide-sand">
+          {featured.map((item) => {
+            const to = `/research#${slug(item.title)}`;
+            const figure = item.diagrams?.[0];
+            return (
+              <li key={item.title} className="py-8 first:pt-0 flex items-start gap-8 md:gap-12">
+                <div className="flex-1 min-w-0">
+                  <h3 className="font-serif text-2xl leading-snug text-ink">
+                    <Link to={to} className="hover:text-forest transition-colors">{item.title}</Link>
+                  </h3>
+                  <p className="mt-2 text-[15px]">
+                    {item.venuePrefix && <span className="text-muted">{item.venuePrefix} </span>}
+                    <span className="font-medium text-forest">{item.venue}</span>
+                  </p>
+                  {item.description && (
+                    <p className="mt-3 text-[15px] leading-relaxed text-ink/75 max-w-2xl">{item.description}</p>
+                  )}
+                </div>
+                {figure && (
+                  <Link
+                    to={to}
+                    aria-hidden="true"
+                    tabIndex={-1}
+                    className="hidden sm:block w-40 md:w-48 flex-shrink-0 aspect-[4/3] rounded border border-sand bg-white overflow-hidden hover:border-forest transition-colors"
+                  >
+                    <img src={figure.src} alt="" className="w-full h-full object-contain p-2" loading="lazy" />
+                  </Link>
+                )}
+              </li>
+            );
+          })}
+        </ol>
       </section>
     </Page>
   );

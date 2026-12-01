@@ -120,6 +120,14 @@ const portfolioData = {
 
   research: [
     {
+      year: "2027",
+      title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
+      venuePrefix: "To appear at",
+      venue: "AAAI 2027",
+      status: "Published",
+      links: {},
+    },
+    {
       year: "2026",
       title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs",
       venuePrefix: "To appear at",
@@ -186,12 +194,6 @@ const portfolioData = {
         { src: cgadResults, alt: "NDCG@10 and exposure fairness gap vs. position bias strength" },
         { src: cgadScatter, alt: "Accuracy vs. fairness trade-off across configurations" },
       ],
-    },
-    {
-      year: "2026",
-      title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
-      venue: "AAAI 2027",
-      status: "Under review",
     },
     {
       year: "2026",
@@ -349,7 +351,7 @@ const portfolioData = {
   },
 };
 
-const FEATURED_RESEARCH = 3;
+const FEATURED_RESEARCH = 4;
 const FEATURED_PROJECTS = 4;
 
 // --- Small building blocks ---

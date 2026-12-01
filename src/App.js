@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
-import { BrowserRouter, Routes, Route, Link, useLocation } from "react-router-dom";
-import { X } from 'lucide-react';
+import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
+import { X, Linkedin, Github, Mail } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 
 import profilePic from './assets/Profile_Pic.jpg';
@@ -65,14 +65,25 @@ import sbom2 from "./assets/diagrams/sbom2.png";
 
 const portfolioData = {
   name: "Yuhe (Alice) Hu",
-  intro: "I recently completed my Bachelor of Science at Duke University, where I double majored in Electrical/Computer Engineering and Computer Science.",
-  bio: "I'm an ML Research Engineer at Netflix working on recommendation and personalization systems. Previously, I was a Software Engineer at Meta, where I built RL training environments and evaluation harnesses used to train Meta's coding models. My background spans applied ML, security, and systems.",
-  focus: {
-    lead: "Most recently I've been learning about quantization and its effects on model behavior, and have built a few related projects",
-    links: [
-      { label: "Quantization Effects on Tool-Failure Recovery", title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs" },
-      { label: "Quantized Backdoor Attacks on MoE Models", title: "Quantized Backdoor Attacks on Mixture of Experts Models" },
-      { label: "Adaptive Model Optimization for Edge Audio Classification", title: "Adaptive Model Optimization for Audio Classification on Edge Devices" },
+  home: {
+    now: {
+      before: "I'm an ML Research Engineer at ",
+      link: { label: "Netflix", href: "https://research.netflix.com/" },
+      after: ", working on recommendation and personalization systems.",
+    },
+    previously: [
+      {
+        before: "Built RL training environments and evaluation harnesses for coding models at ",
+        link: { label: "Meta", href: "https://www.meta.com/" },
+      },
+      {
+        before: "Worked on credential and identity verification for e-signatures at ",
+        link: { label: "Adobe", href: "https://www.adobe.com/sign" },
+      },
+      {
+        before: "Studied Electrical/Computer Engineering and Computer Science at ",
+        link: { label: "Duke University", href: "https://duke.edu/" },
+      },
     ],
   },
   profileImage: profilePic,
@@ -125,6 +136,7 @@ const portfolioData = {
       title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
       venuePrefix: "To appear at",
       venue: "AAAI 2027 (Main Conference) · Montréal, Canada",
+      venueShort: "AAAI 2027",
       status: "Published",
       links: {},
       description: "Open-world text classifiers can flag inputs they don't recognize, but they rarely decide whether and when the label set itself should change. Sequential Bayesian Label-Space Selection (SBLS) treats the current taxonomy and a set of frozen candidate edits (keep it, add a class, or split one) as competing models, and scores them only on unlabeled observations that arrive after each proposal. That lets it accumulate evidence, defer, and control false edits. On the 12-dataset BOLT suite it improves the strongest open-set baseline by 4.0 Macro-F1, and on controlled streams it reaches 80.5 Edit-F1 at a 4.0% false-edit rate while cutting detection delay from 279 to 79 observations.",
@@ -135,6 +147,7 @@ const portfolioData = {
       title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs",
       venuePrefix: "To appear at",
       venue: "NeurIPS 2026 Workshop on Small Language Models for Agentic Systems (SLM-Agents) · Paris, France",
+      venueShort: "NeurIPS 2026 SLM-Agents Workshop",
       status: "Published",
       links: { poster: slmPoster },
       description: "Compares 8-bit and 4-bit Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct on twenty deterministic tool-use tasks under five prompts, and shows that the quantization–robustness conclusion flips with the prompt and the evaluation target. Argues for matched-task comparisons, full-pipeline success rates, and uncertainty across tasks when evaluating quantized agents.",
@@ -354,8 +367,7 @@ const portfolioData = {
   },
 };
 
-const FEATURED_RESEARCH = 4;
-const FEATURED_PROJECTS = 4;
+const HOME_RESEARCH = 4;
 
 // --- Small building blocks ---
 
@@ -468,12 +480,12 @@ const ResearchEntry = ({ item, onOpenDiagrams }) => {
         ))}
 
         {hasBody && (
-          <div className="mt-4 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-5 items-start">
+          <div className="mt-3 space-y-4">
             {item.description && (
               <p className="text-sm leading-relaxed text-ink/80 max-w-2xl">{item.description}</p>
             )}
             {item.diagrams?.length > 0 && (
-              <div className="flex gap-2 md:justify-end">
+              <div className="flex gap-2">
                 {item.diagrams.slice(0, 3).map((d, i) => (
                   <button
                     type="button"
@@ -557,224 +569,138 @@ const PdfPage = ({ title, src }) => (
   </div>
 );
 
+// --- Page shell ---
+
+const NAV = [
+  ["/", "Home"],
+  ["/research", "Research"],
+  ["/experience", "Experience"],
+  ["/projects", "Projects"],
+];
+
+const linkClass = "text-ink underline decoration-wood/50 underline-offset-4 hover:decoration-ink transition-colors";
+
+const Page = ({ children }) => (
+  <div className="min-h-screen bg-cream text-ink font-sans pb-20">
+    <div className="max-w-[720px] mx-auto px-6">
+      <nav className="flex flex-wrap gap-x-8 gap-y-2 pt-10 md:pt-14 pb-8 text-[15px]">
+        {NAV.map(([to, label]) => (
+          <NavLink
+            key={to}
+            to={to}
+            end
+            className={({ isActive }) =>
+              isActive
+                ? "text-ink underline decoration-ink underline-offset-[6px]"
+                : "text-wood hover:text-ink transition-colors"
+            }
+          >
+            {label}
+          </NavLink>
+        ))}
+      </nav>
+      <main>{children}</main>
+    </div>
+  </div>
+);
+
+const PageTitle = ({ children }) => (
+  <h1 className="font-serif text-4xl text-ink pb-4 mb-8 border-b border-sand">{children}</h1>
+);
+
+const Sentence = ({ before, link, after }) => (
+  <>
+    {before}
+    <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>{link.label}</a>
+    {after}
+  </>
+);
+
 // --- Home page ---
 
 const HomePage = () => {
-  const [posterModal, setPosterModal] = useState(null);
-  const [projectModal, setProjectModal] = useState(null);
-  const { contact } = portfolioData;
-
+  const { contact, home } = portfolioData;
   return (
-    <div className="min-h-screen bg-cream text-ink font-sans pb-16">
-      {/* Navigation */}
-      <nav className="sticky top-0 w-full bg-cream/95 backdrop-blur border-b border-sand z-50">
-        <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-          <a href="#top" className="font-serif text-lg tracking-wide text-ink">Y.H.</a>
-          <div className="hidden md:flex gap-7 text-sm text-muted">
-            <a href="#experience" className="hover:text-ink">Experience</a>
-            <a href="#research" className="hover:text-ink">Research</a>
-            <a href="#software" className="hover:text-ink">Projects</a>
-            <a href="#posters" className="hover:text-ink">Posters</a>
-            <a href="#leadership" className="hover:text-ink">Leadership</a>
-            <a href="#awards" className="hover:text-ink">Awards</a>
-          </div>
+    <Page>
+      <div className="flex items-center gap-4 pb-5 mb-6 border-b border-sand">
+        <img
+          src={portfolioData.profileImage}
+          alt={portfolioData.name}
+          className="w-14 h-14 md:w-16 md:h-16 flex-shrink-0 rounded-full object-cover border border-sand"
+        />
+        <h1 className="font-serif text-4xl text-ink">{portfolioData.name}</h1>
+      </div>
+
+      <div className="space-y-4 text-base md:text-[17px] leading-relaxed text-ink/90">
+        <p><Sentence {...home.now} /></p>
+
+        <p>Previously:</p>
+        <ul className="list-disc pl-5 space-y-2 marker:text-wood">
+          {home.previously.map((item) => (
+            <li key={item.link.label}><Sentence {...item} /></li>
+          ))}
+        </ul>
+
+        <p>Recent research:</p>
+        <ul className="list-disc pl-5 space-y-2 marker:text-wood">
+          {portfolioData.research.slice(0, HOME_RESEARCH).map((item) => (
+            <li key={item.title}>
+              <Link to={`/research#${slug(item.title)}`} className={linkClass}>{item.title}</Link>
+              <span className="text-muted"> ({item.venueShort || item.venue})</span>
+            </li>
+          ))}
+        </ul>
+      </div>
+
+      <div className="mt-8 flex items-center gap-6 text-ink">
+        <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-forest transition-colors">
+          <Linkedin className="w-5 h-5" />
+        </a>
+        <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-forest transition-colors">
+          <Github className="w-5 h-5" />
+        </a>
+        <a href={`mailto:${contact.email}`} aria-label="Email" className="hover:text-forest transition-colors">
+          <Mail className="w-5 h-5" />
+        </a>
+      </div>
+    </Page>
+  );
+};
+
+// --- Research page ---
+
+const ResearchPage = () => {
+  const [projectModal, setProjectModal] = useState(null);
+  const [posterModal, setPosterModal] = useState(null);
+  return (
+    <Page>
+      <PageTitle>Research</PageTitle>
+      <ol className="divide-y divide-sand">
+        {portfolioData.research.map((item) => (
+          <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
+        ))}
+      </ol>
+
+      <section className="mt-16">
+        <SectionHeading id="posters">Posters</SectionHeading>
+        <div className="grid grid-cols-2 gap-6">
+          {portfolioData.posters.map((poster) => (
+            <button
+              key={poster.title}
+              type="button"
+              onClick={() => setPosterModal(poster)}
+              className="text-left group"
+            >
+              <div className="aspect-[4/3] overflow-hidden rounded border border-sand bg-white">
+                <img src={poster.thumb} alt={`Thumbnail for ${poster.title}`} className="w-full h-full object-cover" loading="lazy" />
+              </div>
+              <p className="mt-3 text-xs text-muted">{poster.date}</p>
+              <h3 className="text-sm font-medium leading-snug mt-1 group-hover:text-forest transition-colors">{poster.title}</h3>
+            </button>
+          ))}
         </div>
-      </nav>
+      </section>
 
-      <main id="top" className="max-w-5xl mx-auto px-6 pt-16 md:pt-20 space-y-20">
-        {/* Hero */}
-        <section className="flex flex-col-reverse md:flex-row md:items-center gap-10">
-          <div className="flex-1 space-y-6">
-            <h1 className="font-serif text-4xl md:text-5xl text-ink">Yuhe (Alice) Hu</h1>
-            <p className="text-sm md:text-base leading-relaxed text-ink/80 max-w-xl">{portfolioData.bio}</p>
-            <p className="text-sm md:text-base leading-relaxed text-ink/80 max-w-xl">{portfolioData.intro}</p>
-            <p className="text-sm md:text-base leading-relaxed text-ink/80 max-w-xl">
-              {portfolioData.focus.lead}
-              {portfolioData.focus.links.map((l, i) => (
-                <sup key={l.title} className="ml-1">
-                  <a
-                    href={`#${slug(l.title)}`}
-                    title={l.title}
-                    className="text-forest font-medium hover:underline decoration-forest underline-offset-2"
-                  >
-                    {i + 1}
-                  </a>
-                </sup>
-              ))}
-              .
-            </p>
-            <div className="flex flex-wrap gap-x-6 gap-y-2 text-sm">
-              <TextLink href={contact.linkedin}>LinkedIn</TextLink>
-              <TextLink href={contact.github}>GitHub</TextLink>
-              <TextLink href={`mailto:${contact.email}`} external={false}>Email</TextLink>
-            </div>
-          </div>
-          <div className="w-44 h-44 md:w-56 md:h-56 flex-shrink-0">
-            <img
-              src={portfolioData.profileImage}
-              alt="Yuhe (Alice) Hu"
-              className="w-full h-full object-cover rounded-full border border-sand"
-            />
-          </div>
-        </section>
-
-        {/* Experience */}
-        <section>
-          <SectionHeading id="experience">Experience</SectionHeading>
-          <div className="space-y-10">
-            {portfolioData.experience.map((exp) => (
-              <div key={exp.company} className="flex gap-5 md:gap-8">
-                <div className="w-12 h-12 flex-shrink-0 rounded border border-sand bg-white p-1.5 flex items-center justify-center">
-                  <img src={exp.logo} alt={`${exp.company} logo`} className="w-full h-full object-contain" />
-                </div>
-                <div className="flex-1">
-                  <div className="flex flex-wrap items-baseline gap-x-3">
-                    <h3 className="font-serif text-xl text-ink">
-                      {exp.link ? (
-                        <a href={exp.link} target="_blank" rel="noreferrer" className="hover:text-forest transition-colors">
-                          {exp.company}
-                        </a>
-                      ) : exp.company}
-                    </h3>
-                    <span className="text-sm text-muted">{exp.role}{exp.team ? ` · ${exp.team}` : ""}</span>
-                  </div>
-                  {exp.points?.length > 0 && (
-                    <ul className="mt-3 space-y-2">
-                      {exp.points.map((p) => (
-                        <li key={p} className="text-sm leading-relaxed text-ink/80 pl-4 relative before:content-[''] before:absolute before:left-0 before:top-[0.6em] before:w-1.5 before:h-px before:bg-muted">
-                          {p}
-                        </li>
-                      ))}
-                    </ul>
-                  )}
-                  {exp.tech?.length > 0 && (
-                    <p className="mt-3 text-xs text-muted">{exp.tech.join(" · ")}</p>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Research */}
-        <section>
-          <SectionHeading id="research">Research</SectionHeading>
-          <ol className="divide-y divide-sand border-b border-sand">
-            {portfolioData.research.slice(0, FEATURED_RESEARCH).map((item) => (
-              <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
-            ))}
-          </ol>
-          {portfolioData.research.length > FEATURED_RESEARCH && (
-            <div className="mt-6">
-              <Link to="/research" className="inline-flex items-center gap-1.5 text-sm text-forest hover:underline decoration-sand underline-offset-4 hover:decoration-forest">
-                See more
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          )}
-        </section>
-
-        {/* Software projects */}
-        <section>
-          <SectionHeading id="software">Projects</SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {portfolioData.softwareProjects.slice(0, FEATURED_PROJECTS).map((item) => (
-              <ProjectCard key={item.title} project={item} onOpenDiagrams={setProjectModal} />
-            ))}
-          </div>
-          {portfolioData.softwareProjects.length > FEATURED_PROJECTS && (
-            <div className="mt-6">
-              <Link to="/projects" className="inline-flex items-center gap-1.5 text-sm text-forest hover:underline decoration-sand underline-offset-4 hover:decoration-forest">
-                See more
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          )}
-        </section>
-
-        {/* Posters */}
-        <section>
-          <SectionHeading id="posters">Posters</SectionHeading>
-          <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
-            {portfolioData.posters.map((poster) => (
-              <button
-                key={poster.title}
-                type="button"
-                onClick={() => setPosterModal(poster)}
-                className="text-left group"
-              >
-                <div className="aspect-[4/3] overflow-hidden rounded border border-sand bg-white">
-                  <img src={poster.thumb} alt={`Thumbnail for ${poster.title}`} className="w-full h-full object-cover" />
-                </div>
-                <p className="mt-3 text-xs text-muted">{poster.date}</p>
-                <h3 className="text-sm font-medium leading-snug mt-1 group-hover:text-forest transition-colors">{poster.title}</h3>
-              </button>
-            ))}
-          </div>
-        </section>
-
-        {/* Leadership */}
-        <section>
-          <SectionHeading id="leadership">Leadership & Teaching</SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-            {portfolioData.leadership.map((item) => (
-              <div key={item.role} className="bg-paper border border-sand rounded-md overflow-hidden">
-                <img src={item.photo} alt={item.role} className="w-full h-44 object-cover" />
-                <div className="p-6">
-                  <h3 className="font-serif text-xl text-ink">{item.role}</h3>
-                  <p className="text-sm text-muted mt-1">
-                    {item.org}
-                    {item.link && (
-                      <>
-                        {" · "}
-                        <TextLink href={item.link.href}>{item.link.label}</TextLink>
-                      </>
-                    )}
-                  </p>
-                  <p className="text-sm leading-relaxed text-ink/80 mt-3">{item.desc}</p>
-                  {item.details?.length > 0 && (
-                    <ul className="mt-3 space-y-1">
-                      {item.details.map((d) => (
-                        <li key={d} className="text-sm text-ink/80">{d}</li>
-                      ))}
-                    </ul>
-                  )}
-                </div>
-              </div>
-            ))}
-          </div>
-        </section>
-
-        {/* Awards */}
-        <section>
-          <SectionHeading id="awards">Awards</SectionHeading>
-          <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted mb-4">University Honors & Scholarships</h3>
-              <ul className="space-y-2">
-                {portfolioData.awards.universityHonorsAndScholarships.map((a) => (
-                  <li key={a} className="text-sm leading-relaxed text-ink/80">{a}</li>
-                ))}
-              </ul>
-            </div>
-            <div>
-              <h3 className="text-xs uppercase tracking-widest text-muted mb-4">National & International</h3>
-              <ul className="space-y-2">
-                {portfolioData.awards.nationalAndInternational.map((a) => (
-                  <li key={a} className="text-sm leading-relaxed text-ink/80">{a}</li>
-                ))}
-              </ul>
-            </div>
-          </div>
-        </section>
-
-        <footer className="border-t border-sand pt-8 flex flex-col md:flex-row justify-between gap-2 text-sm text-muted">
-          <span>Yuhe (Alice) Hu</span>
-          <span>&copy; {new Date().getFullYear()}</span>
-        </footer>
-      </main>
-
-      {/* Poster modal */}
       <Modal isOpen={!!posterModal} onClose={() => setPosterModal(null)}>
         {posterModal && (
           <div className="flex flex-col h-full">
@@ -792,59 +718,115 @@ const HomePage = () => {
           </div>
         )}
       </Modal>
-
       <FiguresModal project={projectModal} onClose={() => setProjectModal(null)} />
-    </div>
+    </Page>
   );
 };
 
-// --- Secondary pages ---
+// --- Experience page ---
 
-const SubPage = ({ children }) => (
-  <div className="min-h-screen bg-cream text-ink font-sans pb-16">
-    <nav className="sticky top-0 w-full bg-cream/95 backdrop-blur border-b border-sand z-50">
-      <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
-        <Link to="/" className="font-serif text-lg tracking-wide text-ink">Y.H.</Link>
-        <Link to="/" className="text-sm text-muted hover:text-ink inline-flex items-center gap-1.5">
-          <span aria-hidden="true">&larr;</span> Home
-        </Link>
+const ExperiencePage = () => (
+  <Page>
+    <PageTitle>Experience</PageTitle>
+    <div className="space-y-9">
+      {portfolioData.experience.map((exp) => (
+        <div key={exp.company} className="flex gap-4">
+          <div className="w-10 h-10 flex-shrink-0 rounded border border-sand bg-white p-1.5 flex items-center justify-center">
+            <img src={exp.logo} alt={`${exp.company} logo`} className="w-full h-full object-contain" />
+          </div>
+          <div className="flex-1 min-w-0">
+            <div className="flex flex-wrap items-baseline justify-between gap-x-4">
+              <h2 className="font-serif text-xl font-semibold text-ink">
+                {exp.link ? (
+                  <a href={exp.link} target="_blank" rel="noreferrer" className="hover:text-forest transition-colors">
+                    {exp.company}
+                  </a>
+                ) : exp.company}
+              </h2>
+              {exp.team && <span className="text-sm text-muted">{exp.team}</span>}
+            </div>
+            <p className="italic text-[15px] text-ink/80 mt-0.5">{exp.role}</p>
+            {exp.points?.length > 0 && (
+              <ul className="mt-2 space-y-1">
+                {exp.points.map((p) => (
+                  <li key={p} className="text-sm leading-relaxed text-ink/75">{p}</li>
+                ))}
+              </ul>
+            )}
+          </div>
+        </div>
+      ))}
+    </div>
+
+    <section className="mt-16">
+      <SectionHeading id="leadership">Leadership & Teaching</SectionHeading>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {portfolioData.leadership.map((item) => (
+          <div key={item.role} className="bg-paper border border-sand rounded-md overflow-hidden">
+            <img src={item.photo} alt={item.role} className="w-full h-36 object-cover" loading="lazy" />
+            <div className="p-5">
+              <h3 className="font-serif text-lg text-ink">{item.role}</h3>
+              <p className="text-sm text-muted mt-1">
+                {item.org}
+                {item.link && (
+                  <>
+                    {" · "}
+                    <TextLink href={item.link.href}>{item.link.label}</TextLink>
+                  </>
+                )}
+              </p>
+              <p className="text-sm leading-relaxed text-ink/80 mt-3">{item.desc}</p>
+              {item.details?.length > 0 && (
+                <ul className="mt-3 space-y-1">
+                  {item.details.map((d) => (
+                    <li key={d} className="text-sm text-ink/80">{d}</li>
+                  ))}
+                </ul>
+              )}
+            </div>
+          </div>
+        ))}
       </div>
-    </nav>
-    <main className="max-w-5xl mx-auto px-6 pt-16 md:pt-20">{children}</main>
-  </div>
+    </section>
+
+    <section className="mt-16">
+      <SectionHeading id="awards">Awards</SectionHeading>
+      <div className="space-y-8">
+        <div>
+          <h3 className="text-xs uppercase tracking-widest text-muted mb-3">University Honors & Scholarships</h3>
+          <ul className="space-y-2">
+            {portfolioData.awards.universityHonorsAndScholarships.map((a) => (
+              <li key={a} className="text-sm leading-relaxed text-ink/80">{a}</li>
+            ))}
+          </ul>
+        </div>
+        <div>
+          <h3 className="text-xs uppercase tracking-widest text-muted mb-3">National & International</h3>
+          <ul className="space-y-2">
+            {portfolioData.awards.nationalAndInternational.map((a) => (
+              <li key={a} className="text-sm leading-relaxed text-ink/80">{a}</li>
+            ))}
+          </ul>
+        </div>
+      </div>
+    </section>
+  </Page>
 );
 
-const ResearchPage = () => {
-  const [projectModal, setProjectModal] = useState(null);
-  return (
-    <SubPage>
-      <section>
-        <SectionHeading id="research">Research</SectionHeading>
-        <ol className="divide-y divide-sand border-b border-sand">
-          {portfolioData.research.map((item) => (
-            <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
-          ))}
-        </ol>
-      </section>
-      <FiguresModal project={projectModal} onClose={() => setProjectModal(null)} />
-    </SubPage>
-  );
-};
+// --- Projects page ---
 
 const ProjectsPage = () => {
   const [projectModal, setProjectModal] = useState(null);
   return (
-    <SubPage>
-      <section>
-        <SectionHeading id="software">Projects</SectionHeading>
-        <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
-          {portfolioData.softwareProjects.map((item) => (
-            <ProjectCard key={item.title} project={item} onOpenDiagrams={setProjectModal} />
-          ))}
-        </div>
-      </section>
+    <Page>
+      <PageTitle>Projects</PageTitle>
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-6">
+        {portfolioData.softwareProjects.map((item) => (
+          <ProjectCard key={item.title} project={item} onOpenDiagrams={setProjectModal} />
+        ))}
+      </div>
       <FiguresModal project={projectModal} onClose={() => setProjectModal(null)} />
-    </SubPage>
+    </Page>
   );
 };
 
@@ -867,6 +849,7 @@ export default function App() {
       <Routes>
         <Route path="/" element={<HomePage />} />
         <Route path="/research" element={<ResearchPage />} />
+        <Route path="/experience" element={<ExperiencePage />} />
         <Route path="/projects" element={<ProjectsPage />} />
         <Route path="/acep_poster" element={<PdfPage title="ACEP Poster" src={bpPresentationPdf} />} />
         <Route path="/fall_2023" element={<PdfPage title="Poster 1 (Fall 2023)" src={poster1} />} />

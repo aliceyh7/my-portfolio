@@ -32,6 +32,7 @@ import bpPosterPhoto from "./assets/thumb/thumb_bp.JPG";
 import poster1 from "./assets/posters/Fall_2023.pdf";
 import poster2 from "./assets/posters/Spring_2024.pdf";
 import poster3 from "./assets/posters/Spring_2025.pdf";
+import slmPoster from "./assets/posters/NeurIPS_2026_SLM_Agents.pdf";
 
 // Leadership
 import witPhoto from "./assets/leadership/wit.png";
@@ -133,7 +134,7 @@ const portfolioData = {
       venuePrefix: "To appear at",
       venue: "NeurIPS 2026 Workshop on Small Language Models for Agentic Systems (SLM-Agents)",
       status: "Published",
-      links: {},
+      links: { poster: slmPoster },
       description: "Compares 8-bit and 4-bit Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct on twenty deterministic tool-use tasks under five prompts, and shows that the quantization–robustness conclusion flips with the prompt and the evaluation target. Argues for matched-task comparisons, full-pipeline success rates, and uncertainty across tasks when evaluating quantized agents.",
       tags: ["LLM Agents", "Quantization", "Tool Use", "Evaluation", "Small Language Models"],
       diagrams: [

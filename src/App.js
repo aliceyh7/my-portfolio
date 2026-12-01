@@ -571,8 +571,8 @@ const HomePage = () => {
         <div className="max-w-5xl mx-auto px-6 h-14 flex items-center justify-between">
           <a href="#top" className="font-serif text-lg tracking-wide text-ink">Y.H.</a>
           <div className="hidden md:flex gap-7 text-sm text-muted">
-            <a href="#experience" className="hover:text-ink">Experience</a>
             <a href="#research" className="hover:text-ink">Research</a>
+            <a href="#experience" className="hover:text-ink">Experience</a>
             <a href="#software" className="hover:text-ink">Projects</a>
             <a href="#posters" className="hover:text-ink">Posters</a>
             <a href="#leadership" className="hover:text-ink">Leadership</a>
@@ -581,10 +581,10 @@ const HomePage = () => {
         </div>
       </nav>
 
-      <main id="top" className="max-w-5xl mx-auto px-6 pt-16 md:pt-20 space-y-20">
+      <main id="top" className="max-w-5xl mx-auto px-6 pt-10 md:pt-12 space-y-14 md:space-y-16">
         {/* Hero */}
-        <section className="flex flex-col-reverse md:flex-row md:items-center gap-10">
-          <div className="flex-1 space-y-6">
+        <section className="flex flex-col-reverse md:flex-row md:items-center gap-6 md:gap-10">
+          <div className="flex-1 space-y-4 md:space-y-5">
             <h1 className="font-serif text-4xl md:text-5xl text-ink">Yuhe (Alice) Hu</h1>
             <p className="text-sm md:text-base leading-relaxed text-ink/80 max-w-xl">{portfolioData.bio}</p>
             <p className="text-sm md:text-base leading-relaxed text-ink/80 max-w-xl">{portfolioData.intro}</p>
@@ -609,13 +609,31 @@ const HomePage = () => {
               <TextLink href={`mailto:${contact.email}`} external={false}>Email</TextLink>
             </div>
           </div>
-          <div className="w-44 h-44 md:w-56 md:h-56 flex-shrink-0">
+          <div className="w-28 h-28 md:w-48 md:h-48 flex-shrink-0">
             <img
               src={portfolioData.profileImage}
               alt="Yuhe (Alice) Hu"
               className="w-full h-full object-cover rounded-full border border-sand"
             />
           </div>
+        </section>
+
+        {/* Research */}
+        <section>
+          <SectionHeading id="research">Research</SectionHeading>
+          <ol className="divide-y divide-sand border-b border-sand">
+            {portfolioData.research.slice(0, FEATURED_RESEARCH).map((item) => (
+              <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
+            ))}
+          </ol>
+          {portfolioData.research.length > FEATURED_RESEARCH && (
+            <div className="mt-6">
+              <Link to="/research" className="inline-flex items-center gap-1.5 text-sm text-forest hover:underline decoration-sand underline-offset-4 hover:decoration-forest">
+                See more
+                <span aria-hidden="true">&rarr;</span>
+              </Link>
+            </div>
+          )}
         </section>
 
         {/* Experience */}
@@ -654,24 +672,6 @@ const HomePage = () => {
               </div>
             ))}
           </div>
-        </section>
-
-        {/* Research */}
-        <section>
-          <SectionHeading id="research">Research</SectionHeading>
-          <ol className="divide-y divide-sand border-b border-sand">
-            {portfolioData.research.slice(0, FEATURED_RESEARCH).map((item) => (
-              <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
-            ))}
-          </ol>
-          {portfolioData.research.length > FEATURED_RESEARCH && (
-            <div className="mt-6">
-              <Link to="/research" className="inline-flex items-center gap-1.5 text-sm text-forest hover:underline decoration-sand underline-offset-4 hover:decoration-forest">
-                See more
-                <span aria-hidden="true">&rarr;</span>
-              </Link>
-            </div>
-          )}
         </section>
 
         {/* Software projects */}

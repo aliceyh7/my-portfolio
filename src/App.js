@@ -42,6 +42,7 @@ import taPhoto from "./assets/leadership/ta.png";
 import slmFig1 from "./assets/diagrams/slm-fig1.png";
 import slmFig2 from "./assets/diagrams/slm-fig2.png";
 import slmFig3 from "./assets/diagrams/slm-fig3.png";
+import sblsOverview from "./assets/diagrams/sbls-overview.svg";
 import cgadFramework from "./assets/diagrams/cgad-framework.png";
 import cgadResults from "./assets/diagrams/cgad-results.png";
 import cgadScatter from "./assets/diagrams/cgad-scatter.png";
@@ -66,25 +67,8 @@ import sbom2 from "./assets/diagrams/sbom2.png";
 const portfolioData = {
   name: "Yuhe (Alice) Hu",
   home: {
-    now: {
-      before: "I'm an ML Research Engineer at ",
-      link: { label: "Netflix", href: "https://research.netflix.com/" },
-      after: ", working on recommendation and personalization systems.",
-    },
-    previously: [
-      {
-        before: "Built RL training environments and evaluation harnesses for coding models at ",
-        link: { label: "Meta", href: "https://www.meta.com/" },
-      },
-      {
-        before: "Worked on credential and identity verification for e-signatures at ",
-        link: { label: "Adobe", href: "https://www.adobe.com/sign" },
-      },
-      {
-        before: "Studied Electrical/Computer Engineering and Computer Science at ",
-        link: { label: "Duke University", href: "https://duke.edu/" },
-      },
-    ],
+    lead: "ML Research Engineer at Netflix, working on recommendation and personalization.",
+    sub: "Previously at Meta and Adobe. Studied ECE and CS at Duke.",
   },
   profileImage: profilePic,
   contact: {
@@ -139,7 +123,10 @@ const portfolioData = {
       venueShort: "AAAI 2027",
       status: "Published",
       links: {},
-      description: "Open-world text classifiers can flag inputs they don't recognize, but they rarely decide whether and when the label set itself should change. Sequential Bayesian Label-Space Selection (SBLS) treats the current taxonomy and a set of frozen candidate edits (keep it, add a class, or split one) as competing models, and scores them only on unlabeled observations that arrive after each proposal. That lets it accumulate evidence, defer, and control false edits. On the 12-dataset BOLT suite it improves the strongest open-set baseline by 4.0 Macro-F1, and on controlled streams it reaches 80.5 Edit-F1 at a 4.0% false-edit rate while cutting detection delay from 279 to 79 observations.",
+      description: "Decides when an open-world text classifier should keep, extend, or split its label set, by treating the current taxonomy and candidate edits as competing Bayesian models scored only on inputs that arrive after each proposal. Improves the strongest open-set baseline by 4.0 Macro-F1 on the 12-dataset BOLT suite and reaches 80.5 Edit-F1 at a 4.0% false-edit rate on controlled streams.",
+      diagrams: [
+        { src: sblsOverview, alt: "Overview illustration: unlabeled inputs, frozen stay/add/split candidates, and evidence accumulated on later inputs" },
+      ],
       tags: ["Open-World Learning", "Bayesian Model Selection", "Text Classification", "Label-Space Evolution"],
     },
     {
@@ -480,12 +467,12 @@ const ResearchEntry = ({ item, onOpenDiagrams }) => {
         ))}
 
         {hasBody && (
-          <div className="mt-3 space-y-4">
+          <div className="mt-3 grid grid-cols-1 md:grid-cols-[minmax(0,1fr)_auto] gap-5 items-start">
             {item.description && (
               <p className="text-sm leading-relaxed text-ink/80 max-w-2xl">{item.description}</p>
             )}
             {item.diagrams?.length > 0 && (
-              <div className="flex gap-2">
+              <div className="flex gap-2 md:justify-end">
                 {item.diagrams.slice(0, 3).map((d, i) => (
                   <button
                     type="button"
@@ -578,11 +565,11 @@ const NAV = [
   ["/projects", "Projects"],
 ];
 
-const linkClass = "text-ink underline decoration-wood/50 underline-offset-4 hover:decoration-ink transition-colors";
+const linkClass = "text-forest underline decoration-sand underline-offset-4 hover:decoration-forest transition-colors";
 
 const Page = ({ children }) => (
   <div className="min-h-screen bg-cream text-ink font-sans pb-20">
-    <div className="max-w-[720px] mx-auto px-6">
+    <div className="max-w-5xl mx-auto px-6 md:px-10">
       <nav className="flex flex-wrap gap-x-8 gap-y-2 pt-10 md:pt-14 pb-8 text-[15px]">
         {NAV.map(([to, label]) => (
           <NavLink
@@ -591,8 +578,8 @@ const Page = ({ children }) => (
             end
             className={({ isActive }) =>
               isActive
-                ? "text-ink underline decoration-ink underline-offset-[6px]"
-                : "text-wood hover:text-ink transition-colors"
+                ? "text-ink underline decoration-forest decoration-2 underline-offset-8"
+                : "text-muted hover:text-ink transition-colors"
             }
           >
             {label}
@@ -608,61 +595,71 @@ const PageTitle = ({ children }) => (
   <h1 className="font-serif text-4xl text-ink pb-4 mb-8 border-b border-sand">{children}</h1>
 );
 
-const Sentence = ({ before, link, after }) => (
-  <>
-    {before}
-    <a href={link.href} target="_blank" rel="noreferrer" className={linkClass}>{link.label}</a>
-    {after}
-  </>
-);
-
 // --- Home page ---
 
 const HomePage = () => {
   const { contact, home } = portfolioData;
+  const featured = portfolioData.research.filter((r) => r.diagrams?.length > 0).slice(0, HOME_RESEARCH);
   return (
     <Page>
-      <div className="flex items-center gap-4 pb-5 mb-6 border-b border-sand">
+      <section className="flex flex-col md:flex-row md:items-center gap-8 md:gap-14 pt-2 md:pt-6">
         <img
           src={portfolioData.profileImage}
           alt={portfolioData.name}
-          className="w-14 h-14 md:w-16 md:h-16 flex-shrink-0 rounded-full object-cover border border-sand"
+          className="w-40 h-40 md:w-60 md:h-60 flex-shrink-0 rounded-full object-cover border border-sand"
         />
-        <h1 className="font-serif text-4xl text-ink">{portfolioData.name}</h1>
-      </div>
+        <div className="min-w-0">
+          <h1 className="font-serif text-5xl md:text-6xl leading-[1.05] text-ink">{portfolioData.name}</h1>
+          <p className="mt-5 text-lg md:text-xl leading-relaxed text-ink/90 max-w-xl">{home.lead}</p>
+          <p className="mt-1 text-base md:text-lg leading-relaxed text-muted max-w-xl">{home.sub}</p>
 
-      <div className="space-y-4 text-base md:text-[17px] leading-relaxed text-ink/90">
-        <p><Sentence {...home.now} /></p>
+          <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
+            {portfolioData.experience.map((exp) => (
+              <Link
+                key={exp.company}
+                to="/experience"
+                title={`${exp.role}, ${exp.company}`}
+                className="w-11 h-11 rounded-md border border-sand bg-white p-2 flex items-center justify-center hover:border-forest transition-colors"
+              >
+                <img src={exp.logo} alt={`${exp.company} logo`} className="w-full h-full object-contain" />
+              </Link>
+            ))}
+            <span className="hidden sm:block w-px h-6 bg-sand" aria-hidden="true" />
+            <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="text-ink hover:text-forest transition-colors">
+              <Linkedin className="w-5 h-5" />
+            </a>
+            <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="text-ink hover:text-forest transition-colors">
+              <Github className="w-5 h-5" />
+            </a>
+            <a href={`mailto:${contact.email}`} aria-label="Email" className="text-ink hover:text-forest transition-colors">
+              <Mail className="w-5 h-5" />
+            </a>
+          </div>
+        </div>
+      </section>
 
-        <p>Previously:</p>
-        <ul className="list-disc pl-5 space-y-2 marker:text-wood">
-          {home.previously.map((item) => (
-            <li key={item.link.label}><Sentence {...item} /></li>
+      <section className="mt-14 md:mt-20">
+        <div className="flex items-baseline justify-between gap-4 border-b border-sand pb-3 mb-8">
+          <h2 className="font-serif text-2xl md:text-3xl text-ink">Recent research</h2>
+          <Link to="/research" className={`${linkClass} text-sm`}>All research</Link>
+        </div>
+        <div className="grid grid-cols-1 sm:grid-cols-2 gap-x-10 gap-y-12">
+          {featured.map((item) => (
+            <Link key={item.title} to={`/research#${slug(item.title)}`} className="group block">
+              <div className="aspect-[16/9] rounded-md border border-sand bg-white overflow-hidden group-hover:border-forest transition-colors">
+                <img
+                  src={item.diagrams[0].src}
+                  alt={item.diagrams[0].alt || item.title}
+                  className="w-full h-full object-contain p-4"
+                  loading="lazy"
+                />
+              </div>
+              <p className="mt-4 text-sm font-medium text-forest">{item.venueShort || item.venue}</p>
+              <h3 className="mt-1 font-serif text-xl leading-snug text-ink group-hover:text-forest transition-colors">{item.title}</h3>
+            </Link>
           ))}
-        </ul>
-
-        <p>Recent research:</p>
-        <ul className="list-disc pl-5 space-y-2 marker:text-wood">
-          {portfolioData.research.slice(0, HOME_RESEARCH).map((item) => (
-            <li key={item.title}>
-              <Link to={`/research#${slug(item.title)}`} className={linkClass}>{item.title}</Link>
-              <span className="text-muted"> ({item.venueShort || item.venue})</span>
-            </li>
-          ))}
-        </ul>
-      </div>
-
-      <div className="mt-8 flex items-center gap-6 text-ink">
-        <a href={contact.linkedin} target="_blank" rel="noreferrer" aria-label="LinkedIn" className="hover:text-forest transition-colors">
-          <Linkedin className="w-5 h-5" />
-        </a>
-        <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="hover:text-forest transition-colors">
-          <Github className="w-5 h-5" />
-        </a>
-        <a href={`mailto:${contact.email}`} aria-label="Email" className="hover:text-forest transition-colors">
-          <Mail className="w-5 h-5" />
-        </a>
-      </div>
+        </div>
+      </section>
     </Page>
   );
 };
@@ -683,7 +680,7 @@ const ResearchPage = () => {
 
       <section className="mt-16">
         <SectionHeading id="posters">Posters</SectionHeading>
-        <div className="grid grid-cols-2 gap-6">
+        <div className="grid grid-cols-2 lg:grid-cols-4 gap-6">
           {portfolioData.posters.map((poster) => (
             <button
               key={poster.title}
@@ -791,7 +788,7 @@ const ExperiencePage = () => (
 
     <section className="mt-16">
       <SectionHeading id="awards">Awards</SectionHeading>
-      <div className="space-y-8">
+      <div className="grid grid-cols-1 md:grid-cols-2 gap-10">
         <div>
           <h3 className="text-xs uppercase tracking-widest text-muted mb-3">University Honors & Scholarships</h3>
           <ul className="space-y-2">

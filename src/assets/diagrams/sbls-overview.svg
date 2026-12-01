@@ -1,0 +1,70 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1200 675" width="1200" height="675" font-family="Helvetica, Arial, sans-serif">
+  <rect width="1200" height="675" fill="#ffffff"/>
+  <defs>
+    <marker id="arrow" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="9" markerHeight="9" orient="auto-start-reverse">
+      <path d="M0 0 L10 5 L0 10 z" fill="#6d6a62"/>
+    </marker>
+  </defs>
+
+  <!-- Panel 1: unlabeled stream -->
+  <text x="210" y="78" text-anchor="middle" font-size="32" font-weight="700" fill="#1f1f1c">Unlabeled stream</text>
+  <g fill="#a9bdb2">
+    <circle cx="90" cy="170" r="15"/><circle cx="150" cy="170" r="15"/><circle cx="210" cy="170" r="15"/><circle cx="270" cy="170" r="15"/><circle cx="330" cy="170" r="15"/>
+    <circle cx="90" cy="230" r="15"/><circle cx="150" cy="230" r="15"/><circle cx="210" cy="230" r="15"/>
+    <circle cx="90" cy="290" r="15"/><circle cx="150" cy="290" r="15"/>
+    <circle cx="90" cy="350" r="15"/><circle cx="150" cy="350" r="15"/><circle cx="210" cy="350" r="15"/>
+    <circle cx="90" cy="410" r="15"/><circle cx="150" cy="410" r="15"/><circle cx="210" cy="410" r="15"/><circle cx="270" cy="410" r="15"/><circle cx="330" cy="410" r="15"/>
+    <circle cx="90" cy="470" r="15"/><circle cx="150" cy="470" r="15"/><circle cx="210" cy="470" r="15"/><circle cx="270" cy="470" r="15"/><circle cx="330" cy="470" r="15"/>
+  </g>
+  <g fill="#d2691e">
+    <circle cx="270" cy="230" r="15"/><circle cx="330" cy="230" r="15"/>
+    <circle cx="210" cy="290" r="15"/><circle cx="270" cy="290" r="15"/><circle cx="330" cy="290" r="15"/>
+    <circle cx="270" cy="350" r="15"/><circle cx="330" cy="350" r="15"/>
+  </g>
+  <text x="210" y="560" text-anchor="middle" font-size="27" fill="#6d6a62">Some inputs fit no</text>
+  <text x="210" y="596" text-anchor="middle" font-size="27" fill="#6d6a62">existing label</text>
+
+  <line x1="385" y1="320" x2="440" y2="320" stroke="#6d6a62" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Panel 2: frozen candidates -->
+  <text x="610" y="78" text-anchor="middle" font-size="32" font-weight="700" fill="#1f1f1c">Frozen candidates</text>
+  <g stroke="#1f4a3a" stroke-width="3" fill="none">
+    <!-- stay -->
+    <path d="M660 150 L610 205 M660 150 L660 205 M660 150 L710 205"/>
+    <!-- add -->
+    <path d="M660 300 L595 355 M660 300 L638 355 M660 300 L682 355"/>
+    <!-- split -->
+    <path d="M660 450 L610 505 M660 450 L660 505 M660 450 L710 505"/>
+  </g>
+  <g stroke="#d2691e" stroke-width="3" fill="none">
+    <path d="M660 300 L725 355"/>
+    <path d="M710 505 L688 555 M710 505 L732 555"/>
+  </g>
+  <g fill="#1f4a3a">
+    <circle cx="660" cy="150" r="13"/><circle cx="610" cy="205" r="13"/><circle cx="660" cy="205" r="13"/><circle cx="710" cy="205" r="13"/>
+    <circle cx="660" cy="300" r="13"/><circle cx="595" cy="355" r="13"/><circle cx="638" cy="355" r="13"/><circle cx="682" cy="355" r="13"/>
+    <circle cx="660" cy="450" r="13"/><circle cx="610" cy="505" r="13"/><circle cx="660" cy="505" r="13"/><circle cx="710" cy="505" r="13"/>
+  </g>
+  <g fill="#d2691e">
+    <circle cx="725" cy="355" r="13"/>
+    <circle cx="688" cy="555" r="13"/><circle cx="732" cy="555" r="13"/>
+  </g>
+  <g font-size="29" fill="#1f1f1c">
+    <text x="470" y="190">Stay</text>
+    <text x="470" y="340">Add</text>
+    <text x="470" y="505">Split</text>
+  </g>
+
+  <line x1="780" y1="320" x2="835" y2="320" stroke="#6d6a62" stroke-width="3" marker-end="url(#arrow)"/>
+
+  <!-- Panel 3: evidence on later inputs -->
+  <text x="1005" y="78" text-anchor="middle" font-size="32" font-weight="700" fill="#1f1f1c">Evidence, later inputs</text>
+  <path d="M870 150 L870 480 L1150 480" stroke="#1f1f1c" stroke-width="3" fill="none"/>
+  <line x1="870" y1="235" x2="1150" y2="235" stroke="#6d6a62" stroke-width="3" stroke-dasharray="10 9"/>
+  <path d="M870 455 C930 450 985 445 1040 448 S1120 440 1150 442" stroke="#a9bdb2" stroke-width="5" fill="none"/>
+  <path d="M870 455 C920 430 950 380 990 320 S1050 235 1075 215 S1120 185 1150 175" stroke="#d2691e" stroke-width="6" fill="none"/>
+  <circle cx="1062" cy="235" r="11" fill="#d2691e" stroke="#ffffff" stroke-width="3"/>
+  <text x="884" y="222" font-size="24" fill="#6d6a62">threshold</text>
+  <text x="1010" y="560" text-anchor="middle" font-size="27" fill="#6d6a62">Commit an edit when</text>
+  <text x="1010" y="596" text-anchor="middle" font-size="27" fill="#6d6a62">it crosses, else wait</text>
+</svg>

@@ -118,7 +118,7 @@ const portfolioData = {
     {
       year: "2027",
       title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
-      venue: "AAAI 2027 (Main Conference) · Montréal, Canada",
+      venue: "AAAI 2027 · Montréal, Canada",
       status: "Published",
       links: {},
       description: "Decides when an open-world text classifier should keep, extend, or split its label set, using Bayesian evidence from inputs that arrive later. Beats the strongest open-set baseline by 4.0 Macro-F1 on BOLT.",

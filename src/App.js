@@ -118,11 +118,10 @@ const portfolioData = {
     {
       year: "2027",
       title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
-      venuePrefix: "To appear at",
       venue: "AAAI 2027 (Main Conference) · Montréal, Canada",
       status: "Published",
       links: {},
-      description: "Decides when an open-world text classifier should keep, extend, or split its label set, by treating the current taxonomy and candidate edits as competing Bayesian models scored only on inputs that arrive after each proposal. Improves the strongest open-set baseline by 4.0 Macro-F1 on the 12-dataset BOLT suite and reaches 80.5 Edit-F1 at a 4.0% false-edit rate on controlled streams.",
+      description: "Decides when an open-world text classifier should keep, extend, or split its label set, using Bayesian evidence from inputs that arrive later. Beats the strongest open-set baseline by 4.0 Macro-F1 on BOLT.",
       diagrams: [
         { src: sblsOverview, alt: "Overview illustration: unlabeled inputs, frozen stay/add/split candidates, and evidence accumulated on later inputs" },
       ],
@@ -131,11 +130,10 @@ const portfolioData = {
     {
       year: "2026",
       title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs",
-      venuePrefix: "To appear at",
       venue: "NeurIPS 2026 SLM-Agents Workshop · Paris, France",
       status: "Published",
       links: { poster: slmPoster },
-      description: "Compares 8-bit and 4-bit Llama-3.1-8B-Instruct and Qwen2.5-7B-Instruct on twenty deterministic tool-use tasks under five prompts, and shows that the quantization–robustness conclusion flips with the prompt and the evaluation target. Argues for matched-task comparisons, full-pipeline success rates, and uncertainty across tasks when evaluating quantized agents.",
+      description: "Shows that whether 4-bit quantization hurts an agent's recovery from tool failures flips with the prompt and the evaluation design, across Llama-3.1-8B and Qwen2.5-7B.",
       tags: ["LLM Agents", "Quantization", "Tool Use", "Evaluation", "Small Language Models"],
       diagrams: [
         { src: slmFig1, alt: "8-bit minus 4-bit recovery difference across models, prompts, and evaluation targets" },
@@ -151,7 +149,7 @@ const portfolioData = {
       status: "Published",
       link: vlmPaperPdf,
       links: { paper: vlmPaperPdf },
-      description: "We evaluate commercial Large Multimodal Models (LMMs) for automated AR quality assessment using DiverseAR+, a 1,405-scene dataset, and propose a hybrid cloud–edge system for scalable, real-time evaluation under varying network conditions.",
+      description: "Evaluates commercial multimodal models on AR scene quality using DiverseAR+, a 1,405-scene dataset, and proposes a hybrid cloud–edge system for real-time evaluation.",
       tags: ["AR/VR", "Multimodal", "Evaluation", "Edge/Cloud", "Vision-Language Models"],
       diagrams: [
         { src: lindiagram, alt: "Pipeline diagram" },
@@ -175,7 +173,7 @@ const portfolioData = {
         paper: "https://www.annemergmed.com/current",
         poster: bpPresentationPdf,
       },
-      description: "A computational simulation model for closed-loop blood pressure control in critical care, aiming for stable automated BP regulation. Accepted for publication in Annals of Emergency Medicine and presented at ACEP 2025 and SAEM 2024.",
+      description: "A simulation model for closed-loop blood pressure control in critical care, aimed at stable automated regulation.",
       tags: ["Healthcare", "Control", "Simulation", "Critical Care"],
       diagrams: [
         { src: bpdiagram, alt: "System architecture diagram" },
@@ -188,7 +186,7 @@ const portfolioData = {
       venue: "Research Report",
       status: "Published",
       links: {},
-      description: "CGAD is a two-layer framework for learning to rank from biased click feedback: it first estimates group-conditioned examination propensities, then trains the ranker with group-aware counterfactual risk minimization and a fairness regularizer. On Criteo and Avazu it keeps ranking accuracy competitive while reducing cross-group exposure disparity.",
+      description: "A two-layer framework for learning to rank from biased clicks that stays competitive on Criteo and Avazu while reducing cross-group exposure disparity.",
       tags: ["Learning to Rank", "Counterfactual", "Fairness", "Computational Advertising"],
       diagrams: [
         { src: cgadFramework, alt: "Overview of the CGAD framework" },
@@ -445,7 +443,7 @@ const ResearchEntry = ({ item, onOpenDiagrams }) => {
             <a href={item.link} target="_blank" rel="noreferrer" className="hover:text-forest transition-colors">{item.title}</a>
           ) : item.title}
         </h3>
-        <p className="text-sm mt-1">
+        <p className="text-base mt-1.5">
           {item.status === "Under review" ? (
             <span className="italic text-muted">Under review at <span className="not-italic font-medium text-forest">{item.venue}</span></span>
           ) : item.status === "Manuscript" ? (
@@ -558,8 +556,8 @@ const PdfPage = ({ title, src }) => (
 
 const NAV = [
   ["/", "Home"],
-  ["/research", "Research"],
   ["/experience", "Experience"],
+  ["/research", "Research"],
   ["/projects", "Projects"],
 ];
 
@@ -651,7 +649,7 @@ const HomePage = () => {
                   <h3 className="font-serif text-2xl leading-snug text-ink">
                     <Link to={to} className="hover:text-forest transition-colors">{item.title}</Link>
                   </h3>
-                  <p className="mt-2 text-[15px]">
+                  <p className="mt-2 text-lg">
                     {item.venuePrefix && <span className="text-muted">{item.venuePrefix} </span>}
                     <span className="font-medium text-forest">{item.venue}</span>
                   </p>

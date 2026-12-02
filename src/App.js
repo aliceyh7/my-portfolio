@@ -636,8 +636,8 @@ const HomePage = () => {
 
       <section className="mt-14 md:mt-20">
         <div className="flex items-baseline justify-between gap-4 border-b border-sand pb-3 mb-8">
-          <h2 className="font-serif text-2xl md:text-3xl text-ink">Recent research</h2>
-          <Link to="/research" className={`${linkClass} text-sm`}>All research</Link>
+          <h2 className="font-serif text-2xl md:text-3xl text-ink">Recent work</h2>
+          <Link to="/research" className={`${linkClass} text-sm`}>See more</Link>
         </div>
         <ol className="divide-y divide-sand">
           {featured.map((item) => {
@@ -671,6 +671,9 @@ const HomePage = () => {
             );
           })}
         </ol>
+        <div className="mt-2 pt-6 border-t border-sand">
+          <Link to="/research" className={linkClass}>See more</Link>
+        </div>
       </section>
     </Page>
   );

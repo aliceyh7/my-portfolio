@@ -131,6 +131,8 @@ const portfolioData = {
       year: "2026",
       title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs",
       venue: "NeurIPS 2026 SLM-Agents Workshop · Paris, France",
+      proceedingsPrefix: "To appear in",
+      proceedings: "Proceedings of Machine Learning Research (PMLR)",
       status: "Published",
       links: { poster: slmPoster },
       description: "Shows that whether 4-bit quantization hurts an agent's recovery from tool failures flips with the prompt and the evaluation design, across Llama-3.1-8B and Qwen2.5-7B.",
@@ -455,6 +457,12 @@ const ResearchEntry = ({ item, onOpenDiagrams }) => {
             </>
           )}
         </p>
+        {item.proceedings && (
+          <p className="text-sm mt-1">
+            {item.proceedingsPrefix && <span className="text-muted">{item.proceedingsPrefix} </span>}
+            <span className="font-medium text-forest">{item.proceedings}</span>
+          </p>
+        )}
         {item.presentations?.map((v) => (
           <p key={v} className="text-sm mt-1">
             <span className="text-muted">Presented at </span>
@@ -653,6 +661,12 @@ const HomePage = () => {
                     {item.venuePrefix && <span className="text-muted">{item.venuePrefix} </span>}
                     <span className="font-medium text-forest">{item.venue}</span>
                   </p>
+                  {item.proceedings && (
+                    <p className="mt-1 text-base">
+                      {item.proceedingsPrefix && <span className="text-muted">{item.proceedingsPrefix} </span>}
+                      <span className="font-medium text-forest">{item.proceedings}</span>
+                    </p>
+                  )}
                   {item.description && (
                     <p className="mt-3 text-[15px] leading-relaxed text-ink/75 max-w-2xl">{item.description}</p>
                   )}

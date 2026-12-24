@@ -4,13 +4,13 @@ export const SITE = "https://alicehu.dev";
 
 export const PAGES = {
   "/": {
-    title: "Yuhe (Alice) Hu | ML Research Engineer, Recommender Systems",
-    description: "Yuhe (Alice) Hu is an ML Research Engineer at Netflix working on recommendation and personalization systems. Previously at Meta and Adobe. Studied ECE and CS at Duke.",
+    title: "Yuhe (Alice) Hu | Machine Learning, Personalization, Post-Training",
+    description: "Yuhe (Alice) Hu is an ML Research Engineer at Netflix working on recommendation and personalization. Interests: LLM post-training, reinforcement learning, ranking.",
     index: true,
   },
   "/experience": {
     title: "Experience | Yuhe (Alice) Hu",
-    description: "Yuhe (Alice) Hu's experience in machine learning and software engineering at Netflix, Meta and Adobe.",
+    description: "Yuhe (Alice) Hu's experience: recommendation ranking and personalization at Netflix, RL training environments and evals for coding models at Meta, and Adobe.",
     index: true,
   },
   "/research": {
@@ -40,7 +40,7 @@ export const PERSON = {
   jobTitle: "ML Research Engineer",
   worksFor: { "@type": "Organization", name: "Netflix" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Duke University" },
-  knowsAbout: ["Recommender systems", "Personalization", "Machine learning", "LLM agents", "Open-world classification"],
+  knowsAbout: ["Machine learning", "LLM post-training", "Reinforcement learning", "Recommender systems", "Personalization", "Learning to rank", "LLM agents", "LLM evaluation", "Quantization", "Open-world classification"],
   sameAs: [
     "https://www.linkedin.com/in/aliceh7",
     "https://github.com/aliceyh7",

@@ -70,6 +70,7 @@ const portfolioData = {
   home: {
     lead: "ML Research Engineer at Netflix, working on recommendation and personalization.",
     sub: "Previously at Meta and Adobe. Studied ECE and CS at Duke.",
+    interests: "Machine learning, LLM post-training, reinforcement learning, recommender systems, personalization, ranking, and LLM agents and evaluation.",
   },
   profileImage: profilePic,
   contact: {
@@ -618,6 +619,9 @@ const HomePage = () => {
           <h1 className="font-serif text-5xl md:text-6xl leading-[1.05] text-ink">{portfolioData.name}</h1>
           <p className="mt-5 text-lg md:text-xl leading-relaxed text-ink/90 max-w-xl">{home.lead}</p>
           <p className="mt-1 text-base md:text-lg leading-relaxed text-muted max-w-xl">{home.sub}</p>
+          <p className="mt-4 text-[15px] leading-relaxed text-muted max-w-xl">
+            <span className="font-medium text-ink">Research interests:</span> {home.interests}
+          </p>
 
           <div className="mt-6 flex flex-wrap items-center gap-x-5 gap-y-3">
             {portfolioData.experience.map((exp) => (

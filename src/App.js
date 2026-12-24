@@ -188,9 +188,11 @@ const portfolioData = {
     {
       year: "2026",
       title: "Counterfactual Group-Aware Debiasing for Fair Ad Ranking under Exposure Confounding",
-      venue: "Research Report",
+      venuePrefix: "Published in",
+      venue: "CAIBDA 2026 (IEEE)",
       status: "Published",
-      links: {},
+      link: "https://doi.org/10.1109/caibda70336.2026.11621270",
+      links: { paper: "https://doi.org/10.1109/caibda70336.2026.11621270" },
       description: "A two-layer framework for learning to rank from biased clicks that stays competitive on Criteo and Avazu while reducing cross-group exposure disparity.",
       tags: ["Learning to Rank", "Counterfactual", "Fairness", "Computational Advertising"],
       diagrams: [

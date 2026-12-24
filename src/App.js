@@ -2,6 +2,7 @@ import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
 import { X, Linkedin, Github, Instagram, Mail } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
+import { PAGES } from './seo';
 
 import profilePic from './assets/Profile_Pic.jpg';
 import metaLogo from './assets/logos/meta.png';
@@ -863,6 +864,10 @@ const ProjectsPage = () => {
 const ScrollToTop = () => {
   const { pathname, hash } = useLocation();
   useEffect(() => {
+    const page = PAGES[pathname.replace(/\/+$/, "") || "/"];
+    if (page) document.title = page.title;
+  }, [pathname]);
+  useEffect(() => {
     if (hash) {
       const el = document.getElementById(hash.slice(1));
       if (el) { el.scrollIntoView(); return; }
@@ -872,9 +877,9 @@ const ScrollToTop = () => {
   return null;
 };
 
-export default function App() {
+export default function App({ Router = BrowserRouter }) {
   return (
-    <BrowserRouter>
+    <Router>
       <ScrollToTop />
       <Routes>
         <Route path="/" element={<HomePage />} />
@@ -887,6 +892,6 @@ export default function App() {
         <Route path="/spring_2025" element={<PdfPage title="Poster 3 (Spring 2025)" src={poster3} />} />
       </Routes>
       <Analytics />
-    </BrowserRouter>
+    </Router>
   );
 }

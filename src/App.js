@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { BrowserRouter, Routes, Route, Link, NavLink, useLocation } from "react-router-dom";
-import { X, Linkedin, Github, Mail } from 'lucide-react';
+import { X, Linkedin, Github, Instagram, Mail } from 'lucide-react';
 import { Analytics } from '@vercel/analytics/react';
 
 import profilePic from './assets/Profile_Pic.jpg';
@@ -75,6 +75,7 @@ const portfolioData = {
     email: "alice.yh7@outlook.com",
     linkedin: "https://linkedin.com/in/aliceh7",
     github: "https://github.com/aliceyh7",
+    instagram: "https://www.instagram.com/alice.hyh/",
     cv: "#",
   },
 
@@ -634,6 +635,9 @@ const HomePage = () => {
             </a>
             <a href={contact.github} target="_blank" rel="noreferrer" aria-label="GitHub" className="text-ink hover:text-forest transition-colors">
               <Github className="w-5 h-5" />
+            </a>
+            <a href={contact.instagram} target="_blank" rel="noreferrer" aria-label="Instagram" className="text-ink hover:text-forest transition-colors">
+              <Instagram className="w-5 h-5" />
             </a>
             <a href={`mailto:${contact.email}`} aria-label="Email" className="text-ink hover:text-forest transition-colors">
               <Mail className="w-5 h-5" />

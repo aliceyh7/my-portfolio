@@ -1,4 +1,5 @@
 User-agent: *
 Allow: /
+Disallow: /unlisted/
 
 Sitemap: https://alicehu.dev/sitemap.xml

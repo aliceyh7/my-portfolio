@@ -118,18 +118,9 @@ const portfolioData = {
   ],
 
   research: [
-    {
-      year: "2027",
-      title: "Open-World Classification as Bayesian Model Selection over Evolving Label Spaces",
-      venue: "AAAI 2027 (Oral, <5% acceptance) · Montréal, Canada",
-      status: "Published",
-      links: {},
-      description: "Decides when an open-world text classifier should keep, extend, or split its label set, using Bayesian evidence from inputs that arrive later. Beats the strongest open-set baseline by 4.0 Macro-F1 on BOLT.",
-      diagrams: [
-        { src: sblsOverview, alt: "Overview illustration: unlabeled inputs, frozen stay/add/split candidates, and evidence accumulated on later inputs" },
-      ],
-      tags: ["Open-World Learning", "Bayesian Model Selection", "Text Classification", "Label-Space Evolution"],
-    },
+    // Kept out of search engines: the text lives in public/unlisted/, which
+    // robots.txt blocks, and is loaded in the browser (see useResearch).
+    { unlisted: "/unlisted/research-1.json", figure: sblsOverview },
     {
       year: "2026",
       title: "Quantization Effects on Tool-Failure Recovery Vary Across Prompts and Evaluation Designs",
@@ -358,6 +349,41 @@ const portfolioData = {
 };
 
 const HOME_RESEARCH = 4;
+
+// --- Unlisted research entries ---
+
+const loadedEntries = {}; // url -> entry, or null if it failed to load
+
+const loadEntry = async ({ unlisted, figure }) => {
+  try {
+    const res = await fetch(unlisted);
+    if (!res.ok) throw new Error(`HTTP ${res.status}`);
+    const { figureAlt, ...entry } = await res.json();
+    loadedEntries[unlisted] = { ...entry, diagrams: [{ src: figure, alt: figureAlt }] };
+  } catch {
+    loadedEntries[unlisted] = null;
+  }
+};
+
+// Research entries in order. Unlisted ones are { pending: true } until loaded,
+// so their text is never in the prerendered HTML.
+const useResearch = () => {
+  const [, refresh] = useState(0);
+  useEffect(() => {
+    let active = true;
+    const missing = portfolioData.research.filter((r) => r.unlisted && !(r.unlisted in loadedEntries));
+    if (missing.length > 0) {
+      Promise.all(missing.map(loadEntry)).then(() => { if (active) refresh((n) => n + 1); });
+    }
+    return () => { active = false; };
+  }, []);
+  return portfolioData.research
+    .map((r) => {
+      if (!r.unlisted) return r;
+      return r.unlisted in loadedEntries ? loadedEntries[r.unlisted] : { pending: true, title: r.unlisted };
+    })
+    .filter(Boolean);
+};
 
 // --- Small building blocks ---
 
@@ -608,7 +634,7 @@ const PageTitle = ({ children }) => (
 
 const HomePage = () => {
   const { contact, home } = portfolioData;
-  const featured = portfolioData.research.slice(0, HOME_RESEARCH);
+  const featured = useResearch().slice(0, HOME_RESEARCH);
   return (
     <Page>
       <section className="flex flex-col md:flex-row md:items-center gap-8 md:gap-14 pt-2 md:pt-6">
@@ -660,6 +686,7 @@ const HomePage = () => {
         </div>
         <ol className="divide-y divide-sand">
           {featured.map((item) => {
+            if (item.pending) return <li key={item.title} aria-hidden="true" className="h-56" />;
             const to = `/research#${slug(item.title)}`;
             const figure = item.diagrams?.[0];
             return (
@@ -709,12 +736,20 @@ const HomePage = () => {
 const ResearchPage = () => {
   const [projectModal, setProjectModal] = useState(null);
   const [posterModal, setPosterModal] = useState(null);
+  const research = useResearch();
+  const { hash } = useLocation();
+  const ready = !research.some((item) => item.pending);
+  // Entries that load late may be the target of the link, or push it down.
+  useEffect(() => {
+    if (ready && hash) document.getElementById(hash.slice(1))?.scrollIntoView();
+  }, [ready, hash]);
   return (
     <Page>
       <PageTitle>Research</PageTitle>
       <ol className="divide-y divide-sand">
-        {portfolioData.research.map((item) => (
-          <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
+        {research.map((item) => (item.pending
+          ? <li key={item.title} aria-hidden="true" className="h-48" />
+          : <ResearchEntry key={item.title} item={item} onOpenDiagrams={setProjectModal} />
         ))}
       </ol>
 

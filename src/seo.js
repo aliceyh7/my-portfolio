@@ -15,7 +15,7 @@ export const PAGES = {
   },
   "/research": {
     title: "Research | Yuhe (Alice) Hu",
-    description: "Papers and posters by Yuhe (Alice) Hu, including an AAAI 2027 oral on open-world classification and work on LLM agents, quantization and multimodal models.",
+    description: "Papers and posters by Yuhe (Alice) Hu, including work on LLM agents, quantization and multimodal models.",
     index: true,
   },
   "/projects": {
@@ -40,7 +40,7 @@ export const PERSON = {
   jobTitle: "ML Research Engineer",
   worksFor: { "@type": "Organization", name: "Netflix" },
   alumniOf: { "@type": "CollegeOrUniversity", name: "Duke University" },
-  knowsAbout: ["Machine learning", "LLM post-training", "Reinforcement learning", "Recommender systems", "Personalization", "Learning to rank", "LLM agents", "LLM evaluation", "Quantization", "Open-world classification"],
+  knowsAbout: ["Machine learning", "LLM post-training", "Reinforcement learning", "Recommender systems", "Personalization", "Learning to rank", "LLM agents", "LLM evaluation", "Quantization"],
   sameAs: [
     "https://www.linkedin.com/in/aliceh7",
     "https://github.com/aliceyh7",

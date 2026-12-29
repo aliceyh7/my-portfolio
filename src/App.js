@@ -43,6 +43,7 @@ import taPhoto from "./assets/leadership/ta.png";
 import slmFig1 from "./assets/diagrams/slm-fig1.png";
 import slmFig2 from "./assets/diagrams/slm-fig2.png";
 import slmFig3 from "./assets/diagrams/slm-fig3.png";
+import wsdmFig1 from "./assets/diagrams/wsdm-fig1.png";
 import sblsOverview from "./assets/diagrams/sbls-overview.svg";
 import cgadFramework from "./assets/diagrams/cgad-framework.png";
 import cgadResults from "./assets/diagrams/cgad-results.png";
@@ -135,6 +136,19 @@ const portfolioData = {
         { src: slmFig1, alt: "8-bit minus 4-bit recovery difference across models, prompts, and evaluation targets" },
         { src: slmFig2, alt: "One tool-chain task and the three injected fault conditions" },
         { src: slmFig3, alt: "Success rate by GGUF quantization level under clean execution and three fault conditions" },
+      ],
+    },
+    {
+      year: "2027",
+      title: "Do Fewer Browser Requests Mean Shorter Runs? A Paired Audit of BrowseComp-Plus Trajectories",
+      venue: "WSDM 2027 DeepSearch Workshop · Hong Kong, China",
+      proceedingsPrefix: "To appear in",
+      proceedings: "WSDM Companion '27 (ACM)",
+      status: "Published",
+      description: "Pairs two archived GPT-OSS-120B search-agent runs on each of 830 questions and shows that search count is an unreliable stand-in for run time: when search counts differed, the run with fewer searches took longer 17.2% of the time.",
+      tags: ["LLM Agents", "Agentic Search", "Retrieval", "Evaluation", "Efficiency"],
+      diagrams: [
+        { src: wsdmFig1, alt: "Dense minus BM25 difference in search requests and elapsed minutes for each of 830 questions" },
       ],
     },
     {

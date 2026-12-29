@@ -139,11 +139,9 @@ const portfolioData = {
       ],
     },
     {
-      year: "2027",
       title: "Do Fewer Browser Requests Mean Shorter Runs? A Paired Audit of BrowseComp-Plus Trajectories",
-      venue: "WSDM 2027 DeepSearch Workshop · Hong Kong, China",
-      proceedingsPrefix: "To appear in",
-      proceedings: "WSDM Companion '27 (ACM)",
+      venuePrefix: "To appear in",
+      venue: "Companion of the ACM International Conference on Web Search and Data Mining",
       status: "Published",
       description: "Pairs two archived GPT-OSS-120B search-agent runs on each of 830 questions and shows that search count is an unreliable stand-in for run time: when search counts differed, the run with fewer searches took longer 17.2% of the time.",
       tags: ["LLM Agents", "Agentic Search", "Retrieval", "Evaluation", "Efficiency"],
